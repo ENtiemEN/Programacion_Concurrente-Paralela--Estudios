@@ -16,9 +16,10 @@ double calculo_matematico_pesado(double base, double iteraciones) {
 
 //función pesada 2
 long long suma_recursiva(int n) {
-    std::cout << "[Nucleo " << std::this_thread::get_id() << "] Iniciando suma recursiva ...\n";
+    if (n == 2000)
+        std::cout << "[Nucleo " << std::this_thread::get_id() << "] En suma recursiva...\n";
+
     if (n <= 1) return 1;
-    // simulamos carga artificial
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     return n + suma_recursiva(n-1);
 }
